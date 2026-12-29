@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tư tưởng Hồ Chí Minh — 100 câu (Chuẩn Thi Tự Luận)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#E7DED2] bg-[#FAF6F0]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3 cursor-pointer" id="brandBtn">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#B91C1C] to-[#7F1D1D] flex items-center justify-center text-[#FDE68A] font-serif-vn font-bold text-lg shadow-sm shrink-0">★</div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base text-[#1F2937]">Ôn Tập Tư Tưởng Hồ Chí Minh</div>
+          <div class="text-xs text-[#78716C]">100 câu đa dạng • Giải thích sâu "Tại sao?" • Chuẩn thi tự luận</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 bg-[#EFE6D8] p-1 rounded-xl">
+        <button data-tab="home" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Trang chủ</button>
+        <button data-tab="play" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Luyện tập</button>
+        <button data-tab="bank" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Kho 100 câu</button>
+        <button data-tab="quotes" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Trích dẫn</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="soundToggle" title="Bật/tắt âm thanh" class="px-2.5 py-1.5 rounded-lg border border-[#E7DED2] bg-white text-xs font-medium text-[#57534E] hover:bg-[#F3ECE2]">🔊 Âm thanh</button>
+        <button id="resetBtn" title="Xóa tiến độ để làm lại" class="px-2.5 py-1.5 rounded-lg border border-[#E7DED2] bg-white text-xs font-medium text-[#991B1B] hover:bg-[#FEF2F2]">↻ Làm lại</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- TAB 1: HOME -->
+    <section id="view-home" class="fade-in space-y-6">
+      <!-- Hero Stats -->
+      <div class="card p-5 sm:p-6 bg-gradient-to-br from-[#9B1C1C] via-[#881337] to-[#7C2D12] text-white border-0 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[#FDE68A] text-xs font-semibold">
+              Bám sát file "gửi ánh" &amp; Đề cương TTHCM
+            </span>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold font-serif-vn leading-snug">
+              Chinh phục 100 câu ôn tập &amp; tự luận Tư tưởng Hồ Chí Minh
+            </h1>
+            <p class="text-sm text-white/85 leading-relaxed">
+              Mỗi câu đều có phần <strong>giải thích chi tiết "TẠI SAO?"</strong> kèm <strong>mẹo viết tự luận</strong>, câu nói kinh điển của Bác và bẫy thường gặp để đi thi không sót ý.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-3 shrink-0">
+            <div class="bg-white/12 backdrop-blur rounded-xl px-3.5 py-2.5 text-center border border-white/15">
+              <div class="text-xl font-extrabold text-[#FDE68A]" id="statDone">0/100</div>
+              <div class="text-[11px] text-white/80">Đã hoàn thành</div>
+            </div>
+            <div class="bg-white/12 backdrop-blur rounded-xl px-3.5 py-2.5 text-center border border-white/15">
+              <div class="text-xl font-extrabold text-[#6EE7B7]" id="statAcc">0%</div>
+              <div class="text-[11px] text-white/80">Tỷ lệ đúng</div>
+            </div>
+            <div class="bg-white/12 backdrop-blur rounded-xl px-3.5 py-2.5 text-center border border-white/15">
+              <div class="text-xl font-extrabold text-[#FCD34D]" id="statXP">0 XP</div>
+              <div class="text-[11px] text-white/80" id="statLevel">Cấp 1 • Tân binh</div>
+            </div>
+            <div class="bg-white/12 backdrop-blur rounded-xl px-3.5 py-2.5 text-center border border-white/15">
+              <div class="text-xl font-extrabold text-[#FDBA74]" id="statStreak">0 🔥</div>
+              <div class="text-[11px] text-white/80">Chuỗi đúng</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="flex justify-between text-xs text-white/80 mb-1.5">
+            <span>Tiến độ hành trình 100 câu</span>
+            <span id="statPctText">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="overallBar" class="h-full bg-gradient-to-r from-[#FDE68A] to-[#F59E0B] rounded-full transition-all duration-500" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Modes -->
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-[#1F2937] mb-3">Chọn chế độ chơi</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <button data-mode="all" class="mode-card card p-4 text-left hover:border-[#B45309] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">🧭</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">100 câu</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Hành trình 100 câu</div>
+            <p class="text-xs text-[#57534E] mt-1">Ôn trọn bộ 8 phần theo thứ tự, giữ tiến độ tự động.</p>
+          </button>
+
+          <button data-mode="shuffle15" class="mode-card card p-4 text-left hover:border-[#B45309] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">⚡</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B]">Nhanh • 15 câu</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Thi thử tổng hợp ngẫu nhiên</div>
+            <p class="text-xs text-[#57534E] mt-1">Xáo trộn ngẫu nhiên đủ mọi dạng câu hỏi để kiểm tra phản xạ.</p>
+          </button>
+
+          <button data-mode="quote" class="mode-card card p-4 text-left hover:border-[#B45309] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">💬</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FDE68A] text-[#78350F]" id="modeQuoteCount">Câu nói</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Đấu trường Trích dẫn của Bác</div>
+            <p class="text-xs text-[#57534E] mt-1">Nhìn câu nói kinh điển → đoán đúng luận điểm, văn kiện &amp; phần liên kết.</p>
+          </button>
+
+          <button data-mode="essay" class="mode-card card p-4 text-left hover:border-[#B45309] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">✍️</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#E0E7FF] text-[#3730A3]" id="modeEssayCount">Tự luận</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Luyện Tự luận &amp; Dàn ý chuẩn</div>
+            <p class="text-xs text-[#57534E] mt-1">8 câu tự luận chuẩn đề thi thật kèm ô ghi ý &amp; khung chấm điểm.</p>
+          </button>
+
+          <button data-mode="match_fill" class="mode-card card p-4 text-left hover:border-[#B45309] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">🧩</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#D1FAE5] text-[#065F46]">Tương tác cao</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Ghép cặp &amp; Từ khóa vàng</div>
+            <p class="text-xs text-[#57534E] mt-1">Luyện nhớ chính xác mốc năm, tác phẩm, nguyên tắc &amp; từ khóa ăn điểm.</p>
+          </button>
+
+          <button data-mode="review" class="mode-card card p-4 text-left hover:border-[#991B1B] hover:-translate-y-0.5 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-2xl">⭐</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#991B1B]" id="modeReviewCount">0 câu</span>
+            </div>
+            <div class="font-bold text-[#1F2937]">Sửa câu sai &amp; Đã gắn sao</div>
+            <p class="text-xs text-[#57534E] mt-1">Tập trung xử lý lại đúng những câu bạn từng nhầm hoặc đánh dấu.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Sections Grid -->
+      <div>
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-[#1F2937]">Ôn theo 8 phần (file "gửi ánh")</h2>
+          <span class="text-xs text-[#78716C]">Bấm vào từng phần để luyện riêng phần đó</span>
+        </div>
+        <div id="sectionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Helpful Exam Note -->
+      <div class="card p-4 bg-[#ECFDF5] border-[#A7F3D0] text-xs sm:text-sm text-[#065F46] leading-relaxed">
+        <strong>Đã đồng bộ 100% tài liệu chuẩn:</strong> Các câu hỏi, đáp án giải thích và dàn ý tự chấm ở <strong>Phần 4</strong> (<em>Mục tiêu &amp; Động lực của CNXH</em>) và <strong>Phần 5</strong> (<em>Đảng là đạo đức là văn minh, 8 nguyên tắc hoạt động, 7 yêu cầu cán bộ đảng viên</em>) đã được cập nhật chuẩn theo hai file <em>Câu 4.pdf</em> &amp; <em>Câu 5.pdf</em> đúng theo cấu trúc file <em>gửi ánh</em>.
+      </div>
+    </section>
+
+    <!-- TAB 2: PLAY / QUIZ ARENA -->
+    <section id="view-play" class="hidden fade-in space-y-4 max-w-3xl mx-auto">
+      <!-- Top Control Bar -->
+      <div class="card p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="backHomeBtn" class="px-2.5 py-1.5 rounded-lg bg-[#F3ECE2] hover:bg-[#E7DED2] text-xs font-semibold text-[#44403C]">← Trang chủ</button>
+          <span id="sessionTitle" class="text-xs sm:text-sm font-bold text-[#9B1C1C] truncate">Hành trình 100 câu</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold">
+          <span class="px-2.5 py-1 rounded-full bg-[#FEF3C7] text-[#92400E]" id="hudProgress">Câu 1 / 100</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#FEE2E2] text-[#991B1B]" id="hudStreak">0 🔥</span>
+          <button id="starBtn" class="px-2.5 py-1 rounded-full border border-[#E7DED2] hover:bg-[#FFFBEB] text-[#78716C]" title="Gắn sao để ôn lại">☆ Lưu sao</button>
+        </div>
+      </div>
+
+      <!-- Thin Progress Bar -->
+      <div class="w-full h-2 bg-[#E7DED2] rounded-full overflow-hidden">
+        <div id="sessionBar" class="h-full bg-gradient-to-r from-[#B91C1C] to-[#D97706] rounded-full transition-all duration-300" style="width:1%"></div>
+      </div>
+
+      <!-- Type filter pills inside play view -->
+      <div id="playFilterRow" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="card p-5 sm:p-7 space-y-5 fade-in">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Bottom Nav -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="prevBtn" class="px-4 py-2.5 rounded-xl border border-[#D6C7B2] bg-white text-sm font-semibold text-[#44403C] hover:bg-[#F3ECE2] disabled:opacity-40">← Câu trước</button>
+        <span class="text-xs text-[#78716C] hidden sm:inline">Phím tắt: <strong>1–4</strong> chọn • <strong>Enter</strong> câu tiếp</span>
+        <button id="nextBtn" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm">Câu tiếp →</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUESTION BANK -->
+    <section id="view-bank" class="hidden fade-in space-y-4">
+      <div class="card p-4 flex flex-col md:flex-row gap-3 md:items-center justify-between">
+        <div>
+          <h2 class="font-bold text-lg text-[#1F2937]">Kho toàn bộ 100 câu hỏi</h2>
+          <p class="text-xs text-[#78716C]">Tìm kiếm, lọc theo phần/trạng thái hoặc bấm bất kỳ câu nào để luyện ngay.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <input id="bankSearch" type="text" placeholder="Tìm từ khóa, trích dẫn..." class="px-3 py-2 rounded-xl border border-[#D6C7B2] bg-[#FFFDF9] text-sm w-full sm:w-56 focus:outline-none focus:border-[#9B1C1C]" />
+          <select id="bankSecFilter" class="px-3 py-2 rounded-xl border border-[#D6C7B2] bg-white text-sm focus:outline-none">
+            <option value="0">Tất cả 8 phần</option>
+          </select>
+          <select id="bankStatusFilter" class="px-3 py-2 rounded-xl border border-[#D6C7B2] bg-white text-sm focus:outline-none">
+            <option value="all">Mọi trạng thái</option>
+            <option value="todo">Chưa làm</option>
+            <option value="correct">Làm đúng</option>
+            <option value="wrong">Làm sai</option>
+            <option value="starred">Đã gắn sao</option>
+          </select>
+        </div>
+      </div>
+      <div id="bankList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB 4: QUOTES CHEAT SHEET -->
+    <section id="view-quotes" class="hidden fade-in space-y-4">
+      <div class="card p-5 bg-gradient-to-r from-[#FDF6EE] to-[#FFFBEB] border-[#E7DED2]">
+        <h2 class="font-bold text-lg font-serif-vn text-[#9B1C1C]">Bảng vàng Trích dẫn Hồ Chí Minh</h2>
+        <p class="text-xs sm:text-sm text-[#57534E] mt-1">
+          Tổng hợp các câu nói kinh điển xuất hiện trong đề cương cùng vị trí liên kết để bạn chèn đúng chỗ khi làm bài tự luận.
+        </p>
+      </div>
+      <div id="quotesList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card p-6 max-w-sm w-full space-y-4 fade-in">
+      <h3 class="font-bold text-lg text-[#1F2937]">Xóa toàn bộ tiến độ?</h3>
+      <p class="text-sm text-[#57534E] leading-relaxed">
+        Tất cả XP, chuỗi đúng, câu đã trả lời và danh sách gắn sao sẽ được đặt lại về ban đầu để bạn ôn lại từ đầu.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" class="px-4 py-2 rounded-xl border border-[#D6C7B2] text-sm font-semibold text-[#44403C] hover:bg-[#F3ECE2]">Hủy</button>
+        <button id="confirmResetBtn" class="btn-primary px-4 py-2 rounded-xl text-sm font-bold">Xác nhận xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-[#1F2937] text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
